@@ -1,0 +1,99 @@
+{
+  "$schema": "https://raw.githubusercontent.com/nhyo/campus-map-builder/main/schemas/config.schema.json",
+  "network": {
+    "name": "示例校园"
+  },
+  "inputs": {
+    "buildings": [
+      {
+        "file": "raw/all.kml",
+        "where": {
+          "folder": "建筑"
+        }
+      }
+    ],
+    "routes": [
+      {
+        "file": "raw/all.kml",
+        "where": {
+          "folder": "走廊"
+        }
+      }
+    ]
+  },
+  "output": {
+    "dir": "out"
+  },
+  "site": {
+    "title": "示例校园"
+  },
+  "layers": {
+    "buildings": {
+      "fields": {
+        "buildingId": "osmId",
+        "floor": {
+          "const": "unspecified"
+        },
+        "buildingName": "name"
+      }
+    },
+    "routes": {
+      "fields": {
+        "buildingId": "building",
+        "floor": "floor",
+        "featureId": {
+          "generate": "geometry-hash"
+        }
+      }
+    }
+  },
+  "routing": {
+    "outdoor": {
+      "source": "geojson",
+      "file": "raw/all.kml",
+      "where": {
+        "folder": "室外道路"
+      }
+    },
+    "sources": {
+      "elevators": {
+        "inputs": [
+          {
+            "file": "raw/all.kml",
+            "where": {
+              "folder": "电梯"
+            }
+          }
+        ],
+        "fields": {
+          "buildingId": "building",
+          "floor": "floor"
+        }
+      },
+      "stairs": {
+        "inputs": [
+          {
+            "file": "raw/all.kml",
+            "where": {
+              "folder": "楼梯"
+            }
+          }
+        ],
+        "fields": {
+          "buildingId": "building",
+          "floor": "floor"
+        }
+      },
+      "entrances": {
+        "inputs": [
+          {
+            "file": "raw/all.kml",
+            "where": {
+              "folder": "入口"
+            }
+          }
+        ]
+      }
+    }
+  }
+}
