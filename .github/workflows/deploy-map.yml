@@ -32,7 +32,7 @@ jobs:
       # Fails when Pages is off: Settings > Pages > Source: GitHub Actions.
       - uses: actions/configure-pages@v6
         id: pages
-      - run: npm install --global https://github.com/nhyo/campus-map-builder/releases/download/v0.16.1/campus-map-builder-0.16.1.tgz
+      - run: npm install --global https://github.com/nhyo/campus-map-builder/releases/download/v0.17.0/campus-map-builder-0.17.0.tgz
       - run: campus-map-builder build
       - run: campus-map-builder site --build
         env:
